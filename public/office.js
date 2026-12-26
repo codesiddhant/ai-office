@@ -79,11 +79,15 @@ async function ask(a, text, wait = Promise.resolve()) {
   await tail; busy--; state(a, 'here');
 }
 const NAMES = () => [...T.values()].flatMap((a) => [a.title, a.name, ...(a.call || [])].map((n) => [n.toLowerCase(), a])), ALL = /^(good morning\s+)?(team|everyone|everybody|all of you|टीम|सब|सभी)(?=$|[\s,.!?])/i;
+// a name may be heard a little differently (Charlie, चार्ली, चारली): signs that only join letters do not count, one or two letters may be off in a longer name
+const bare = (s) => s.toLowerCase().replace(/[\u094D\u093C\u0901\u0902]/g, '').replace(/[^\p{L}\p{M}\p{N}]/gu, '');
+const far = (a, b) => { let r = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) n[j] = Math.min(r[j] + 1, n[j - 1] + 1, r[j - 1] + (a[i - 1] !== b[j - 1])); r = n; } return r[b.length]; };
+const called = (low) => { const w = low.split(/[\s,.!?।]+/).slice(0, 2).map(bare); return NAMES().find(([n]) => { const b = bare(n); return w[0] === b || w.join('') === b || (b.length > 4 && w[0].length > 3 && far(w[0], b) <= (b.length > 6 ? 2 : 1)); }); };
 async function send(text) {
   text = text.trim(); if (!text) return; hush(false); say('You', text, 'me'); caption('You', text);
   const low = text.toLowerCase().replace(/^(hey|hi|hello|ok|okay|suno|सुनो|हेलो)[\s,]+/, '');
   if (ALL.test(low)) { let last = Promise.resolve(); const jobs = [...T.values()].map((a) => { const j = ask(a, text, last); last = j; return j; }); await Promise.all(jobs); }
-  else { const hit = NAMES().find(([n]) => low.startsWith(n) && !/^[\p{L}\p{M}\d]/u.test(low.slice(n.length))); if (hit) choose(hit[1]); await ask(now, text); }
+  else { const hit = called(low); if (hit) choose(hit[1]); await ask(now, text); }
   if (!busy && $('#free').checked) listen();
 }
 function hush(tell = true) { round++; if ('speechSynthesis' in window) speechSynthesis.cancel(); try { playing?.stop(); } catch { /* it was over */ } if (tell) for (const a of T.values()) if (a.state.textContent !== 'here') { api('stop', { agent: a.name }).catch(() => {}); state(a, 'here'); } }

@@ -21,6 +21,7 @@ HOME = Path(os.environ.get("AI_OFFICE_VOICE_HOME", Path.home() / ".ai-office" / 
 KOKORO = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 READY = {"hear": False, "speak": False, "note": "starting"}
 LOCK_H, LOCK_S = threading.Lock(), threading.Lock()
+SAID = {}      # the last sentences, so that a repeated one comes at once
 
 
 def fetch(name):
@@ -108,11 +109,15 @@ class H(BaseHTTPRequestHandler):
                 with LOCK_H: text, lang = EAR(x, lang)
                 return self.give(200, {"text": text, "language": lang})
             if self.path.startswith("/speak") and MOUTH:
-                b = json.loads(body)
-                with LOCK_S: x, sr = MOUTH(str(b["text"])[:600], re.sub(r"[^a-z_]", "", b.get("voice", "hm_omega")), min(1.6, max(0.6, float(b.get("speed", 1)))))
-                f = io.BytesIO()
-                with wave.open(f, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
-                return self.give(200, f.getvalue(), "audio/wav")
+                b = json.loads(body); what = (str(b["text"])[:600], re.sub(r"[^a-z_]", "", b.get("voice", "hm_omega")), min(1.6, max(0.6, float(b.get("speed", 1)))))
+                with LOCK_S:
+                    if what not in SAID:
+                        x, sr = MOUTH(*what); f = io.BytesIO()
+                        with wave.open(f, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
+                        while len(SAID) > 60: SAID.pop(next(iter(SAID)))
+                        SAID[what] = f.getvalue()
+                    sound = SAID[what]
+                return self.give(200, sound, "audio/wav")
             self.give(503, {"error": READY["note"]})
         except Exception as e:
             self.give(500, {"error": f"{type(e).__name__}: {e}"})
