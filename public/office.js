@@ -69,7 +69,7 @@ async function ask(a, text, wait = Promise.resolve()) {
       const { value, done } = await rd.read(); if (done) break; buf += value; let i;
       while ((i = buf.indexOf('\n')) >= 0) {
         const m = JSON.parse(buf.slice(0, i)); buf = buf.slice(i + 1); if (r !== round) continue;
-        if (m.t === 'text') { out ||= say(a.title, ''); all += m.d; rest += m.d; out.textContent = all.replace(/\*\*|__|^#+\s*/gm, ''); $('#talk').scrollTop = 1e9; let c; while ((c = /^([\s\S]*?[.!?।:])(\s+|\n)/.exec(rest)) || (c = /^([\s\S]+?)(\n)/.exec(rest)) || (first && (c = /^([\s\S]{28,}?[,;])(\s+)/.exec(rest)))) { line(c[1]); first = false; rest = rest.slice(c[0].length); }      // the first piece may end at a comma, so the voice begins sooner }
+        if (m.t === 'text') { out ||= say(a.title, ''); all += m.d; rest += m.d; out.textContent = all.replace(/\*\*|__|^#+\s*/gm, ''); $('#talk').scrollTop = 1e9; let c; while ((c = /^([\s\S]*?[.!?।:])(\s+|\n)/.exec(rest)) || (c = /^([\s\S]+?)(\n)/.exec(rest)) || (first && (c = /^([\s\S]{28,}?[,;])(\s+)/.exec(rest)))) { line(c[1]); first = false; rest = rest.slice(c[0].length); } }
         else if (m.t === 'tool') { if (a.state.textContent !== 'speaking') state(a, 'working'); }
         else if (m.t === 'end' && m.error) say(a.title, m.error, 'bad');
       }
