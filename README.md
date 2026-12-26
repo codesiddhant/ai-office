@@ -85,7 +85,7 @@ It costs nothing extra, but every answer counts towards your Claude plan. Four a
 - **It does not hear you**: allow the microphone at the left of the address bar, and use Chrome or Edge.
 - **"The office is open already"**: close the other terminal window. Or take another door: `AI_OFFICE_PORT=4400 node server.mjs`
 
-You only want to speak in the terminal? Claude Code can do that by itself: type `/voice`. It writes down what you say; the agents answer in text.
+Only one Claude on the line? Claude Code can do that by itself: `/voice` in the terminal writes down what you say, and the desktop app has a **Talk to Claude** button in the Code tab (beta), if your account shows it. AI Office brings the whole team into the call, each with a name, a face and a voice.
 
 ## Make them do real work
 
