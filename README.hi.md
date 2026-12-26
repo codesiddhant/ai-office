@@ -7,6 +7,8 @@ Browser में एक video call, आपके अपने computer पर�
 
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.es.md">Español</a></p>
 
+https://github.com/user-attachments/assets/1d41a391-8f15-4d22-bfe5-4dfc5805adca
+
 ## Claude Code से आवाज़ में कैसे बात करें?
 
 **चाहिए:** [Claude Code](https://claude.com/product/claude-code) (paid Claude plan के साथ, sign in किया हुआ) और [Node.js 18 या नया](https://nodejs.org)।

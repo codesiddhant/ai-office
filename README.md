@@ -9,15 +9,13 @@ A video call in your browser, on your own computer. English, Hindi and Hinglish.
 
 <p align="center"><a href="README.hi.md">हिन्दी</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.es.md">Español</a></p>
 
-<p align="center"><img src="https://img.shields.io/badge/Claude_Code-agents-d97757" alt="Claude Code agents"> <img src="https://img.shields.io/badge/voice-both_ways-1a73e8" alt="Voice both ways"> <img src="https://img.shields.io/badge/speech-Whisper_%2B_Kokoro-2f7bff" alt="Whisper and Kokoro"> <img src="https://img.shields.io/badge/हिन्दी-Hinglish-ff9933" alt="Hindi and Hinglish"> <img src="https://img.shields.io/badge/runs-on_your_computer-1f9d57" alt="Runs on your computer"> <a href="LICENSE"><img src="https://img.shields.io/badge/license-free_to_use%2C_not_for_resale-ff5a1f" alt="License: free to use, not for resale"></a></p>
+<p align="center"><img src="https://img.shields.io/badge/Claude_Code-agents-d97757" alt="Claude Code agents"> <img src="https://img.shields.io/badge/voice-both_ways-1a73e8" alt="Voice both ways"> <img src="https://img.shields.io/badge/speech-Whisper_%2B_Kokoro-2f7bff" alt="Whisper and Kokoro"> <img src="https://img.shields.io/badge/speaks-Hindi_%2B_Hinglish_%2B_English-ff9933" alt="Hindi and Hinglish"> <img src="https://img.shields.io/badge/runs-on_your_computer-1f9d57" alt="Runs on your computer"> <a href="LICENSE"><img src="https://img.shields.io/badge/license-free_to_use%2C_not_for_resale-ff5a1f" alt="License: free to use, not for resale"></a></p>
 
 ## Can I watch it first?
 
-<p align="center"><a href="media/demo.mp4"><img src="media/demo.jpg" width="100%" alt="Watch the demo with sound: talking to four Claude agents by voice in English and Hindi"></a></p>
+https://github.com/user-attachments/assets/1d41a391-8f15-4d22-bfe5-4dfc5805adca
 
-<p align="center"><b><a href="media/demo.mp4">▶ Watch it with sound</a></b> (English and Hindi)</p>
-
-Recorded in the app, on a Mac, with the open voice. Waiting times are cut shorter; the jobs they talk about are examples.
+Turn the sound on. Recorded in the app, on a Mac, with the open voice. Waiting times are cut shorter; the jobs they talk about are examples.
 
 ## What is AI Office?
 

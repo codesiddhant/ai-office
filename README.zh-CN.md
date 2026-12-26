@@ -7,6 +7,8 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.es.md">Español</a></p>
 
+https://github.com/user-attachments/assets/1d41a391-8f15-4d22-bfe5-4dfc5805adca
+
 ## 如何用语音和 Claude Code 对话？
 
 **需要：** 已登录并有付费计划的 [Claude Code](https://claude.com/product/claude-code)，以及 [Node.js 18 或更高版本](https://nodejs.org)。

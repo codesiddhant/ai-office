@@ -7,6 +7,8 @@ Una videollamada en tu navegador, en tu propio ordenador. Sin otra clave de API.
 
 <p align="center"><a href="README.md">English</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.zh-CN.md">简体中文</a></p>
 
+https://github.com/user-attachments/assets/1d41a391-8f15-4d22-bfe5-4dfc5805adca
+
 ## ¿Cómo hablo por voz con Claude Code?
 
 **Necesitas:** [Claude Code](https://claude.com/product/claude-code) con sesión iniciada y un plan de pago de Claude, y [Node.js 18 o más nuevo](https://nodejs.org).
