@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Office</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="office.css">
+</head>
+<body>
+<header><b id="clock"></b><span>Morning meeting</span><i id="rec"></i><b id="timer">00:00</b></header>
+<main>
+  <section id="team" aria-label="Your team"></section>
+  <section id="talk" aria-live="polite"></section>
+</main>
+<div id="caption"><div id="who"></div><p id="words"></p></div>
+<footer>
+  <button id="meeting" title="Ask everybody for a short report">Morning meeting</button>
+  <button id="mic" aria-label="Speak"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+  <button id="stop" title="Stop (Esc)">Stop</button>
+  <label><input type="checkbox" id="free" checked> Hands free</label>
+  <select id="lang" aria-label="The language you speak"><option value="en-IN">English (India)</option><option value="hi-IN">हिन्दी / Hinglish</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option></select>
+  <form id="typed"><input id="text" autocomplete="off" placeholder="or type here"><button>Send</button></form>
+</footer>
+<script src="office.js" type="module"></script>
+</body>
+</html>
