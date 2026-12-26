@@ -15,6 +15,7 @@ const PORT = Number(process.env.AI_OFFICE_PORT || 4321);
 const HOST = '127.0.0.1';                                    // never reachable from another computer
 const WORK = path.resolve(process.env.AI_OFFICE_FOLDER || process.argv.slice(2).find((a) => !a.startsWith('--')) || path.join(os.homedir(), 'my-office'));      // the folder in which the agents work
 const MAY_WRITE = process.argv.includes('--may-write');      // off: they read, plan and answer. On: they may also write files, only inside the office folder
+const OPEN = process.argv.includes('--open-voice'), VPORT = PORT + 1, VKEY = crypto.randomBytes(18).toString('base64url');      // the open voice: Whisper hears, Kokoro speaks, both on this computer
 const KEY = crypto.randomBytes(18).toString('base64url');    // new at every start; without it no other web page can talk to your agents
 const HOME_AGENTS = path.join(process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude'), 'agents');
 const NAME = /^[a-z0-9][a-z0-9-]{0,63}$/i;
@@ -76,7 +77,18 @@ function heard(d, m) {
   else if (m.type === 'result') { const text = typeof m.result === 'string' ? m.result : ''; if (!d.said && text && !m.is_error) d.send?.({ t: 'text', d: text }); d.send?.({ t: 'end', error: m.is_error ? (text || m.subtype || 'error') : '' }); d.send = null; d.said = ''; }
 }
 
-// ---------- the page and three small calls
+// ---------- the open voice: voice/voice.py, started through uv (https://docs.astral.sh/uv), which brings Python and the packages by itself
+let voice = null, voiceNote = 'starting';
+function openVoice() {
+  const extra = path.join(os.homedir(), '.local', 'bin'), env = { ...process.env, AI_OFFICE_VOICE_PORT: String(VPORT), AI_OFFICE_VOICE_KEY: VKEY, PYTHONUNBUFFERED: '1', PATH: `${process.env.PATH || ''}${path.delimiter}${extra}` };
+  voice = spawn('uv', ['run', '--script', path.join(HERE, 'voice', 'voice.py')], { env, stdio: ['ignore', 'inherit', 'inherit'], windowsHide: true });
+  voice.on('error', () => { voiceNote = 'uv is missing'; console.log('\n  The open voice needs uv. Mac:  curl -LsSf https://astral.sh/uv/install.sh | sh      Windows PowerShell:  powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"\n  Then open a new terminal window and start again.\n'); });
+  voice.on('close', (c) => { voiceNote = voiceNote === 'uv is missing' ? voiceNote : `the open voice stopped (${c})`; voice = null; });
+}
+const askVoice = (p, o = {}) => fetch(`http://${HOST}:${VPORT}${p}`, { ...o, headers: { 'x-office-key': VKEY, ...(o.headers || {}) } });
+const raw = (q, max) => new Promise((ok, no) => { const L = []; let n = 0; q.on('data', (c) => { n += c.length; if (n > max) { no(new Error('too long')); q.destroy(); } else L.push(c); }); q.on('end', () => ok(Buffer.concat(L))); });
+
+// ---------- the page and a few small calls
 const TYPE = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml' };
 const body = (q) => new Promise((ok, no) => { let s = ''; q.setEncoding('utf8'); q.on('data', (c) => { s += c; if (s.length > 40000) { no(new Error('too long')); q.destroy(); } }); q.on('end', () => { try { ok(JSON.parse(s || '{}')); } catch (e) { no(e); } }); });
 const same = (a, b) => a.length === b.length && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
@@ -88,7 +100,10 @@ const server = http.createServer(async (q, r) => {
     if (!same(String(q.headers['x-office-key'] || ''), KEY)) return json(403, { error: 'Open the address that stands in the terminal.' });
     try {
       if (q.method === 'GET' && u.pathname === '/api/team') return json(200, { team: readAgents(), folder: WORK });
+      if (q.method === 'GET' && u.pathname === '/api/voice') { if (!OPEN) return json(200, { open: false }); try { return json(200, { open: true, ...(await (await askVoice('/')).json()) }); } catch { return json(200, { open: true, hear: false, speak: false, note: voiceNote }); } }
       if (q.method !== 'POST') return json(404, { error: 'not here' });
+      if (u.pathname === '/api/hear') { const a = await askVoice('/hear', { method: 'POST', body: await raw(q, 2_000_000), headers: { 'x-language': /^[a-z]{2}$/.test(q.headers['x-language'] || '') ? q.headers['x-language'] : '' } }); return json(a.status, await a.json()); }
+      if (u.pathname === '/api/speak') { const a = await askVoice('/speak', { method: 'POST', body: JSON.stringify(await body(q)) }); if (!a.ok) return json(a.status, await a.json()); r.writeHead(200, { 'content-type': 'audio/wav', 'cache-control': 'no-store' }); return r.end(Buffer.from(await a.arrayBuffer())); }
       const b = await body(q), agent = String(b.agent || '');
       if (!readAgents().some((a) => a.name === agent)) return json(404, { error: 'This agent does not work here.' });
       if (u.pathname === '/api/stop') { const d = desk.get(agent); if (d && !d.closed) d.child.kill(process.platform === 'win32' ? undefined : 'SIGINT'); return json(200, { ok: true }); }
@@ -114,10 +129,11 @@ const server = http.createServer(async (q, r) => {
 });
 server.on('error', (e) => { console.error(e.code === 'EADDRINUSE' ? `The office is open already (port ${PORT}). Close the other window, or set AI_OFFICE_PORT to another number.` : e.message); process.exit(1); });
 fs.mkdirSync(WORK, { recursive: true });
+if (OPEN) openVoice();
 server.listen(PORT, HOST, () => {
   const url = `http://localhost:${PORT}/#${KEY}`, team = readAgents();
   console.log(`\n  AI Office is open.\n\n  Your team:   ${team.map((a) => a.title || a.name).join(', ') || 'nobody yet, run the installer first (see README)'}\n  Your folder: ${WORK}${MAY_WRITE ? '  (they may write in it)' : ''}\n\n  Open this in Chrome or Edge:\n  ${url}\n\n  Close the office with Ctrl + C.\n`);
   if (!process.env.AI_OFFICE_NO_BROWSER) { const [c, a] = process.platform === 'darwin' ? ['open', [url]] : process.platform === 'win32' ? ['rundll32', ['url.dll,FileProtocolHandler', url]] : ['xdg-open', [url]]; spawn(c, a, { stdio: 'ignore', detached: true }).on('error', () => {}).unref(); }
 });
-const bye = () => { for (const d of desk.values()) if (!d.closed) d.child.kill(); process.exit(0); };
+const bye = () => { for (const d of desk.values()) if (!d.closed) d.child.kill(); voice?.kill(); process.exit(0); };
 process.on('SIGINT', bye); process.on('SIGTERM', bye);

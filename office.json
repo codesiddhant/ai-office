@@ -1,9 +1,63 @@
 {
   "you": "Boss",
   "team": {
-    "movie-maker": { "title": "Bruno", "job": "3D Movie Agent", "face": "bruno", "pitch": 0.7, "rate": 1.0, "call": ["bruno", "ब्रूनो", "ब्रुनो"] },
-    "publisher": { "title": "Charlie", "job": "Publishing Agent", "face": "charlie", "pitch": 1.25, "rate": 1.08, "call": ["charlie", "चार्ली"] },
-    "dm-desk": { "title": "Rocky", "job": "DM Agent", "face": "rocky", "pitch": 1.05, "rate": 1.1, "call": ["rocky", "रॉकी", "रोकी"] },
-    "client-desk": { "title": "Max", "job": "Client Desk Agent", "face": "max", "pitch": 0.85, "rate": 1.0, "call": ["max", "मैक्स"] }
+    "movie-maker": {
+      "title": "Bruno",
+      "job": "3D Movie Agent",
+      "face": "bruno",
+      "pitch": 0.7,
+      "rate": 1.0,
+      "call": [
+        "bruno",
+        "ब्रूनो",
+        "ब्रुनो"
+      ],
+      "hindi": "hm_omega",
+      "english": "am_onyx",
+      "tone": -1.5
+    },
+    "publisher": {
+      "title": "Charlie",
+      "job": "Publishing Agent",
+      "face": "charlie",
+      "pitch": 1.25,
+      "rate": 1.08,
+      "call": [
+        "charlie",
+        "चार्ली"
+      ],
+      "hindi": "hm_psi",
+      "english": "am_puck",
+      "tone": 1.0
+    },
+    "dm-desk": {
+      "title": "Rocky",
+      "job": "DM Agent",
+      "face": "rocky",
+      "pitch": 1.05,
+      "rate": 1.1,
+      "call": [
+        "rocky",
+        "रॉकी",
+        "रोकी"
+      ],
+      "hindi": "hf_beta",
+      "english": "af_bella",
+      "tone": 0
+    },
+    "client-desk": {
+      "title": "Max",
+      "job": "Client Desk Agent",
+      "face": "max",
+      "pitch": 0.85,
+      "rate": 1.0,
+      "call": [
+        "max",
+        "मैक्स"
+      ],
+      "hindi": "hm_psi",
+      "english": "bm_george",
+      "tone": -1.0
+    }
   }
 }

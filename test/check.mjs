@@ -12,4 +12,5 @@ r = await say('movie-maker', 'Do you remember?'); ok('goes on after a stop', /re
 r = await say('nobody-here', 'x'); ok('unknown agent', r.code === 404); r = await say('../../x', 'x'); ok('strange name', r.code === 404); r = await say('movie-maker', '   '); ok('nothing said', r.code === 400);
 r = await fetch(B + '/..%2f..%2fserver.mjs'); ok('no other files', r.status === 404); r = await fetch(B + '/'); ok('the page', r.status === 200 && /script-src|default-src 'self'/.test(r.headers.get('content-security-policy')));
 const http = await import('node:http'); const code = await new Promise((k) => http.request({ host: '127.0.0.1', port: P, path: '/api/team', headers: { host: 'evil.example', 'x-office-key': K } }, (x) => { x.resume(); k(x.statusCode); }).end()); ok('another host name is refused', code === 403);
+r = await fetch(B + '/api/hear', { method: 'POST', body: 'x' }); ok('no key, no ear', r.status === 403); r = await (await fetch(B + '/api/voice', { headers: H })).json(); ok('the open voice answers', typeof r.open === 'boolean', JSON.stringify(r).slice(0, 90));
 console.log(bad ? `${bad} BAD` : 'ALL OK'); process.exit(bad ? 1 : 0);

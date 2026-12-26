@@ -11,9 +11,11 @@ Four agents with a name, a job and a face. On your own computer, in your browser
 
 - **Claude Code**, signed in, with a paid Claude plan. Mac: `curl -fsSL https://claude.ai/install.sh | bash`  Windows PowerShell: `irm https://claude.ai/install.ps1 | iex`  Then type `claude` once and sign in.
 - **Node.js 18 or newer**: https://nodejs.org
-- **Chrome or Edge** for the microphone. In other browsers you can type.
+- **Chrome or Edge** for the microphone. With the open voice every browser works.
 
 No other key, no other account, nothing to install from npm.
+
+For the **open voice** (Hindi, English and more, see below) also **uv**, which brings Python by itself. Mac: `curl -LsSf https://astral.sh/uv/install.sh | sh`  Windows PowerShell: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
 
 ## Start in three steps
 
@@ -45,6 +47,25 @@ No git? Press **Code, Download ZIP** at the top of this page, unzip it and run t
 
 English and Hindi both work: choose the language you speak at the bottom. The answers are in the language in which you asked.
 
+## The open voice: Hindi, Hinglish and English on your own computer
+
+```bash
+node server.mjs --open-voice
+```
+
+Now two open source models do the talking, and your voice never leaves the computer:
+
+| | Model | Languages | Licence |
+|---|---|---|---|
+| Hears you | [Whisper large-v3-turbo](https://github.com/openai/whisper) | Hindi, Hinglish, English, Tamil, Telugu, Marathi, Bengali, Gujarati, Kannada, Malayalam, Punjabi, Urdu | MIT |
+| Speaks | [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), through [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) | Hindi and English, also mixed in one sentence; every agent has his own voice | Apache 2.0, MIT |
+
+- The first start fetches the models, about 2 GB in all. After that it is quick to open.
+- It works in every browser, also in Safari and Firefox.
+- You can speak Tamil or Bengali too. Answers in those languages are spoken by the voices of your computer.
+- Tested on a Mac with an Apple chip. On Windows and on older Macs the hearing runs on the processor and takes longer; a smaller ear is quicker: `AI_OFFICE_WHISPER=small node server.mjs --open-voice` (Windows PowerShell: `$env:AI_OFFICE_WHISPER="small"; node server.mjs --open-voice`).
+- Other voices for your agents: the names stand in `office.json`, `hindi` and `english` ([list of all voices](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md)).
+
 ## Your team
 
 | Face | Agent file | Job |
@@ -70,7 +91,7 @@ The office folder is `my-office` in your home folder. Another one: `node server.
 
 ## Where your words go
 
-- **Your voice:** Chrome and Edge turn speech into text on Google's or Microsoft's servers. That is how these browsers work.
+- **Your voice:** with `--open-voice` it stays on your computer. Without it Chrome and Edge turn speech into text on Google's or Microsoft's servers. That is how these browsers work.
 - **The text:** goes to Claude, through your own Claude Code.
 - **Their voices:** are made by your computer. Voices with "Online" in the name are made by Microsoft.
 - **The page:** can only be opened on this computer, and with the key in the address, which is new at every start.
