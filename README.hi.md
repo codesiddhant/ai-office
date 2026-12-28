@@ -11,20 +11,23 @@ https://github.com/user-attachments/assets/1d41a391-8f15-4d22-bfe5-4dfc5805adca
 
 ## Claude Code से आवाज़ में कैसे बात करें?
 
-**चाहिए:** [Claude Code](https://claude.com/product/claude-code) (paid Claude plan के साथ, sign in किया हुआ) और [Node.js 18 या नया](https://nodejs.org)।
+**चाहिए:** [Claude Code](https://claude.com/product/claude-code) (paid Claude plan के साथ) **या** [Google Antigravity](https://antigravity.google) (Google AI Pro के साथ सबसे अच्छा, free account पर छोटी weekly limit)।
+
+1. **[ये एक छोटी file](https://www.siddhantgour.com/guides/office/AI-Office.md)** download करो।
+2. उसे Claude (**Code** tab) या Antigravity में drag करो।
+3. लिखो: **"Set it up"**। बाकी सब agent खुद करेगा।
+
+हाथ से करना हो तो ([Node.js 18 या नया](https://nodejs.org)):
 
 ```bash
 git clone https://github.com/codesiddhant/ai-office
 cd ai-office
-node install.mjs
-node server.mjs --open-voice
+node setup.mjs --start
 ```
 
-Browser में call खुल जाएगी। Microphone allow करो, नीला button दबाओ और बोलो: **"ब्रूनो, आप मेरे लिए क्या कर सकते हो?"**
+Browser में call खुल जाएगी। Microphone allow करो, नीला button दबाओ और बोलो: **"ब्रूनो, आप मेरे लिए क्या कर सकते हो?"** अगली बार desktop पर **AI Office** पर double-click करो।
 
-`--open-voice` के लिए [uv](https://docs.astral.sh/uv/) चाहिए। Mac: `curl -LsSf https://astral.sh/uv/install.sh | sh`  Windows PowerShell: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
-
-सबसे आसान: Claude Code से बोलो, *Set up https://github.com/codesiddhant/ai-office for me and start it.*
+**और अच्छी आवाज़ चाहिए?** Office में **Voice** दबाओ: Browser (free), Open source (free, आवाज़ computer से बाहर नहीं जाती, 2 GB), Gemini या ElevenLabs (अपनी key से)। Key सिर्फ उसी window में डालो, chat में कभी नहीं।
 
 ## Team में कौन है?
 
@@ -43,7 +46,7 @@ Browser में call खुल जाएगी। Microphone allow करो, 
 
 ## Agents call में क्या कर सकते हैं?
 
-सुनना, पढ़ना, plan बनाना और जवाब देना। जिस काम में आपकी हाँ चाहिए (file बदलना, post करना, भेजना, delete करना) वो call में नहीं होता। Office folder में लिखने देना हो तो: `node server.mjs --open-voice --may-write`
+सुनना, पढ़ना, plan बनाना और जवाब देना। जिस काम में आपकी हाँ चाहिए (file बदलना, post करना, भेजना, delete करना) वो call में नहीं होता। Office folder में लिखने देना हो तो: `node server.mjs --may-write`
 
 पूरी जानकारी: [English README](README.md) · [Step by step guide](https://www.siddhantgour.com/guides/ai-team-in-claude?utm_source=github&utm_medium=readme-hi) · [@codesiddhant](https://www.instagram.com/codesiddhant)
 

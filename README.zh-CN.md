@@ -11,20 +11,23 @@ https://github.com/user-attachments/assets/1d41a391-8f15-4d22-bfe5-4dfc5805adca
 
 ## 如何用语音和 Claude Code 对话？
 
-**需要：** 已登录并有付费计划的 [Claude Code](https://claude.com/product/claude-code)，以及 [Node.js 18 或更高版本](https://nodejs.org)。
+**需要：** [Claude Code](https://claude.com/product/claude-code)（付费 Claude 套餐）**或** [Google Antigravity](https://antigravity.google)（推荐 Google AI Pro；免费账号也可以用，但每周额度较小）。
+
+1. 下载 **[这一个小文件](https://www.siddhantgour.com/guides/office/AI-Office.md)**。
+2. 把它拖进 Claude（**Code** 标签页）或 Antigravity。
+3. 输入：**"Set it up"**。剩下的由你的智能体完成。
+
+手动安装（[Node.js 18 或更新版本](https://nodejs.org)）：
 
 ```bash
 git clone https://github.com/codesiddhant/ai-office
 cd ai-office
-node install.mjs
-node server.mjs --open-voice
+node setup.mjs --start
 ```
 
-浏览器会打开通话页面。允许使用麦克风，按下蓝色按钮，然后说："Good morning, Bruno. What can you do for me?"
+浏览器会打开通话。允许使用麦克风，按蓝色按钮，然后说：**"Good morning, Bruno. What can you do for me?"** 下次双击桌面上的 **AI Office** 即可。
 
-`--open-voice` 需要 [uv](https://docs.astral.sh/uv/)。Mac：`curl -LsSf https://astral.sh/uv/install.sh | sh`  Windows PowerShell：`powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
-
-最简单的办法，直接告诉 Claude Code：*Set up https://github.com/codesiddhant/ai-office for me and start it.*
+**想要更好的声音？** 在办公室里按 **Voice**：浏览器（免费）、开源（免费且私密，约 2 GB）、Gemini 或 ElevenLabs（使用你自己的密钥）。密钥只粘贴到那个窗口里，不要发到聊天中。
 
 ## 团队里有谁？
 
@@ -43,7 +46,7 @@ node server.mjs --open-voice
 
 ## 智能体在通话中能做什么？
 
-听、读、规划和回答。凡是需要你同意的操作（修改文件、发布、发送、删除）都会被拒绝。如果允许它们在办公文件夹里写文件：`node server.mjs --open-voice --may-write`
+听、读、规划和回答。凡是需要你同意的操作（修改文件、发布、发送、删除）都会被拒绝。如果允许它们在办公文件夹里写文件：`node server.mjs --may-write`
 
 完整说明：[English README](README.md) · [分步指南（英文）](https://www.siddhantgour.com/guides/ai-team-in-claude?utm_source=github&utm_medium=readme-zh) · [@codesiddhant](https://www.instagram.com/codesiddhant)
 

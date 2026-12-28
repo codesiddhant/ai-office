@@ -15,3 +15,22 @@ footer { display: flex; align-items: center; justify-content: center; flex-wrap:
 #typed { display: flex; gap: 8px } #typed input { width: 220px; cursor: text } label { display: flex; align-items: center; gap: 8px; color: var(--dim) }
 @media (max-width: 1000px) { main { grid-template-columns: 1fr; overflow: auto } #team { align-content: start } #talk { max-height: 34vh } }
 @media (prefers-reduced-motion: reduce) { #rec { animation: none } }
+/* the Voice window */
+#voices{box-sizing:border-box;width:min(480px,calc(100vw - 28px));max-height:calc(100dvh - 28px);margin:auto;padding:0;border:0;border-radius:18px;background:#fff;color:#1b1b1f;box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:auto}
+#voices::backdrop{background:rgba(0,0,0,.6)}
+#vform{position:relative;display:grid;gap:10px;padding:20px}
+#vform h2{margin:0 0 4px;font-size:20px}
+#vform label{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid #d9dbe0;border-radius:12px;font-size:14px;line-height:1.45;color:#50535b;cursor:pointer}
+#vform label:has(input:checked){border-color:#1a73e8;background:#eef4fe}
+#vform label b{display:block;font-size:15.5px;color:#1b1b1f}
+#vform input[type=radio]{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:#1a73e8}
+#key{box-sizing:border-box;width:100%;min-height:44px;padding:10px 12px;border:1px solid #b9bcc4;border-radius:10px;background:#fff;color:#1b1b1f;font:15px/1.3 inherit}
+#keybox p{margin:8px 0 0;font-size:13px;line-height:1.45;color:#50535b}
+#keybox a{color:#0b57d0;font-weight:600}
+#vform #forget{all:unset;margin-left:12px;color:#b3261e;text-decoration:underline;cursor:pointer}
+#vform #forget[hidden]{display:none}
+#verr{margin:0;min-height:18px;color:#b3261e;font-size:14px}
+#vform #vsave{min-height:46px;border:0;border-radius:12px;background:#1a73e8;color:#fff;font-weight:650;font-size:15px;cursor:pointer}
+#vform #vsave:disabled{opacity:.6;cursor:default}
+#vform #vclose{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#50535b;font-size:24px;line-height:1;cursor:pointer}
+#vform :focus-visible{outline:3px solid #1a73e8;outline-offset:2px}

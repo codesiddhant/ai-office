@@ -1,10 +1,16 @@
 {
   "name": "ai-office",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "A voice call with your own Claude agents, in your browser, on your own computer.",
-  "scripts": { "setup": "node install.mjs", "start": "node server.mjs" },
-  "engines": { "node": ">=18" },
+  "description": "A voice call with your own Claude or Antigravity agents, in your browser, on your own computer.",
+  "scripts": {
+    "setup": "node setup.mjs",
+    "start": "node server.mjs",
+    "test": "node test/voices.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "license": "SEE LICENSE IN LICENSE"
 }

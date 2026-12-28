@@ -20,8 +20,22 @@
   <button id="stop" title="Stop (Esc)">Stop</button>
   <label><input type="checkbox" id="free" checked> Hands free</label>
   <select id="lang" aria-label="The language you speak"><option value="en-IN">English (India)</option><option value="hi-IN">हिन्दी / Hinglish</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option></select>
+  <button id="voice" type="button" title="Who hears you and who speaks">Voice</button>
   <form id="typed"><input id="text" autocomplete="off" placeholder="or type here"><button>Send</button></form>
 </footer>
+<dialog id="voices" aria-labelledby="vh">
+  <form id="vform">
+    <button type="button" id="vclose" aria-label="Close">&times;</button>
+    <h2 id="vh">Choose the voice</h2>
+    <label><input type="radio" name="v" value="browser"><span><b>Browser</b> Free. Nothing to install. Chrome or Edge.</span></label>
+    <label><input type="radio" name="v" value="open"><span><b>Open source</b> Free and private: your voice stays on this computer. Fetches about 2 GB once.</span></label>
+    <label><input type="radio" name="v" value="gemini"><span><b>Gemini</b> Sounds like a person, over 100 languages. Your own key; Google has a free tier.</span></label>
+    <label><input type="radio" name="v" value="elevenlabs"><span><b>ElevenLabs</b> The voices of your own account. Your own key; uses your credits.</span></label>
+    <div id="keybox" hidden><input id="key" type="password" autocomplete="off" spellcheck="false" aria-label="Your key"><p><a id="keylink" target="_blank" rel="noopener noreferrer"></a> <button type="button" id="forget" hidden>Forget the saved key</button></p><p>The key stays in a file on this computer. With these two your voice and the answers go to that company.</p></div>
+    <p id="verr" role="alert"></p>
+    <button id="vsave">Use this voice</button>
+  </form>
+</dialog>
 <script src="office.js" type="module"></script>
 </body>
 </html>

@@ -11,20 +11,23 @@ https://github.com/user-attachments/assets/1d41a391-8f15-4d22-bfe5-4dfc5805adca
 
 ## ¿Cómo hablo por voz con Claude Code?
 
-**Necesitas:** [Claude Code](https://claude.com/product/claude-code) con sesión iniciada y un plan de pago de Claude, y [Node.js 18 o más nuevo](https://nodejs.org).
+**Necesitas:** [Claude Code](https://claude.com/product/claude-code) con un plan de pago de Claude **o** [Google Antigravity](https://antigravity.google) (mejor con Google AI Pro; una cuenta gratuita funciona con un límite semanal pequeño).
+
+1. Descarga **[este archivo pequeño](https://www.siddhantgour.com/guides/office/AI-Office.md)**.
+2. Arrástralo a Claude (pestaña **Code**) o a Antigravity.
+3. Escribe: **"Set it up"**. Tu agente hace el resto.
+
+A mano, con [Node.js 18 o más nuevo](https://nodejs.org):
 
 ```bash
 git clone https://github.com/codesiddhant/ai-office
 cd ai-office
-node install.mjs
-node server.mjs --open-voice
+node setup.mjs --start
 ```
 
-El navegador abre la llamada. Permite el micrófono, pulsa el botón azul y di: "Good morning, Bruno. What can you do for me?"
+Se abre la llamada en el navegador. Permite el micrófono, pulsa el botón azul y di: **"Good morning, Bruno. What can you do for me?"** La próxima vez haz doble clic en **AI Office** en tu escritorio.
 
-`--open-voice` necesita [uv](https://docs.astral.sh/uv/). Mac: `curl -LsSf https://astral.sh/uv/install.sh | sh`  Windows PowerShell: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
-
-Lo más fácil, díselo a Claude Code: *Set up https://github.com/codesiddhant/ai-office for me and start it.*
+**¿Una voz mejor?** Pulsa **Voice** en la oficina: navegador (gratis), código abierto (gratis y privada, 2 GB), Gemini o ElevenLabs (con tu propia clave). Pega la clave solo en esa ventana, nunca en un chat.
 
 ## ¿Quién está en el equipo?
 
@@ -43,7 +46,7 @@ Te escucha [Whisper large-v3-turbo](https://github.com/openai/whisper) (MIT) y h
 
 ## ¿Qué pueden hacer los agentes en la llamada?
 
-Escuchar, leer, planificar y responder. Lo que necesita tu permiso (cambiar archivos, publicar, enviar, borrar) se rechaza. Para que escriban en la carpeta de la oficina: `node server.mjs --open-voice --may-write`
+Escuchar, leer, planificar y responder. Lo que necesita tu permiso (cambiar archivos, publicar, enviar, borrar) se rechaza. Para que escriban en la carpeta de la oficina: `node server.mjs --may-write`
 
 Todo lo demás: [README en inglés](README.md) · [Guía paso a paso (en inglés)](https://www.siddhantgour.com/guides/ai-team-in-claude?utm_source=github&utm_medium=readme-es) · [@codesiddhant](https://www.instagram.com/codesiddhant)
 

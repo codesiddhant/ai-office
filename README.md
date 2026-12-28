@@ -1,11 +1,11 @@
 <p align="center"><img src="media/call.webp" width="100%" alt="AI Office demo: four Claude agents in a video call answer by voice, a bear, a chimpanzee, a raccoon and a bull, each with name and job"></p>
 
-<h1 align="center">AI Office: talk to your Claude agents by voice</h1>
+<h1 align="center">AI Office: talk to your Claude or Antigravity agents by voice</h1>
 
-<p align="center"><b>Say "Good morning, team". Four Claude Code agents answer you, one after the other, aloud.</b><br>
-A video call in your browser, on your own computer. English, Hindi and Hinglish. No extra API key.</p>
+<p align="center"><b>Say "Good morning, team". Four agents answer you, one after the other, aloud.</b><br>
+A video call in your browser, on your own computer. English, Hindi and Hinglish. Works with Claude Code and Google Antigravity. No API key needed.</p>
 
-<p align="center"><a href="#how-do-i-talk-to-claude-code-by-voice"><b>Start in 3 steps</b></a> · <a href="#can-i-watch-it-first">Demo</a> · <a href="#does-it-speak-hindi-and-hinglish">Hindi</a> · <a href="#how-do-i-bring-my-own-claude-agents">Your own agents</a> · <a href="#is-my-voice-private">Privacy</a> · <a href="https://www.siddhantgour.com/guides/ai-team-in-claude?utm_source=github&utm_medium=readme">Full guide</a></p>
+<p align="center"><a href="#how-do-i-talk-to-claude-code-by-voice"><b>Start: one file, one drag</b></a> · <a href="#can-i-watch-it-first">Demo</a> · <a href="#does-it-speak-hindi-and-hinglish">Hindi</a> · <a href="#how-do-i-bring-my-own-claude-agents">Your own agents</a> · <a href="#is-my-voice-private">Privacy</a> · <a href="https://www.siddhantgour.com/guides/ai-team-in-claude?utm_source=github&utm_medium=readme">Full guide</a></p>
 
 <p align="center"><a href="README.hi.md">हिन्दी</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.es.md">Español</a></p>
 
@@ -28,24 +28,38 @@ You already have Claude. This gives it a face, a name and a voice, four times.
 
 ## How do I talk to Claude Code by voice?
 
-**You need:** [Claude Code](https://claude.com/product/claude-code), signed in with a paid Claude plan, and [Node.js 18 or newer](https://nodejs.org).
+**You need:** [Claude Code](https://claude.com/product/claude-code) with a paid Claude plan, **or** [Google Antigravity](https://antigravity.google) (best with Google AI Pro, a free account works with a small weekly limit). One of the two is enough.
+
+1. Download **[SKILL.md](https://www.siddhantgour.com/guides/office/AI-Office.md)**, one small file.
+2. Drag it into Claude (the **Code** tab) or into Antigravity.
+3. Write: **"Set it up"**.
+
+Your agent installs what is missing, asks for your yes and opens the office. Allow the microphone, press the blue button and say: **"Good morning, Bruno. What can you do for me?"** Next time double-click **AI Office** on your desktop.
+
+No file? Say this instead: *Set up https://github.com/codesiddhant/ai-office for me and start it.*
+
+By hand, with [Node.js 18 or newer](https://nodejs.org):
 
 ```bash
 git clone https://github.com/codesiddhant/ai-office
 cd ai-office
-node install.mjs                  # puts the four agents into your home folder, never overwrites yours
+node setup.mjs --start            # hires the four agents, puts the icon on your desktop, opens the call
 ```
 
-```bash
-node server.mjs --open-voice      # open source voice, stays on your computer (needs uv, see below)
-node server.mjs                   # or the voice of Chrome and Edge, nothing more to install
-```
+`setup.mjs` never overwrites an agent file of yours. No plan at all? [Two free ways](https://www.siddhantgour.com/guides/ai-team-in-claude?utm_source=github&utm_medium=readme#need).
 
-Your browser opens the call. Allow the microphone, press the blue button and say: **"Good morning, Bruno. What can you do for me?"**
+## Can I get a better voice, with Gemini or ElevenLabs?
 
-`--open-voice` needs [uv](https://docs.astral.sh/uv/), which brings Python by itself. Mac: `curl -LsSf https://astral.sh/uv/install.sh | sh`  Windows PowerShell: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
+Yes. Press **Voice** in the office and choose. You can change it every day.
 
-No git? Press **Code, Download ZIP** above, unzip it and run the last lines in that folder. Easiest of all, tell Claude Code: *Set up https://github.com/codesiddhant/ai-office for me and start it.*
+| | Sounds | Cost | Your voice goes to |
+|---|---|---|---|
+| Browser | fine, ready at once | free | Google (Chrome) or Microsoft (Edge) |
+| Open source: Whisper and Kokoro | good, Hindi and English | free, fetches 2 GB once, needs [uv](https://docs.astral.sh/uv/) | nobody, it stays on your computer |
+| Gemini | like a person, over 100 languages | your own [key](https://aistudio.google.com/apikey), Google has a free tier | Google |
+| ElevenLabs | the voices of your own account | your own [key](https://elevenlabs.io/app/developers/api-keys), uses your credits | ElevenLabs |
+
+Paste a key only into that window, never into a chat. It lies in `~/.ai-office/settings.json`, readable for you alone, goes to no other company, and the page never shows it again. **Forget the saved key** takes it away.
 
 ## Can I talk to several Claude agents at once?
 
@@ -74,7 +88,7 @@ You can speak Tamil or Bengali too; answers in those languages are spoken by the
 
 ## How do I bring my own Claude agents?
 
-Every agent file in `.claude/agents` gets a tile, in your home folder or in your office folder. Give it a name, a job, a face and a voice in `office.json`:
+Every agent file in `.claude/agents` gets a tile, in your home folder or in your office folder (with Antigravity: `~/.gemini/config/agents` or `.agents/agents`). Give it a name, a job, a face and a voice in `office.json`:
 
 ```json
 "my-agent": { "title": "Asha", "job": "Research Agent", "hindi": "hf_alpha", "english": "af_heart", "call": ["asha", "आशा"] }
@@ -87,23 +101,24 @@ Every agent file in `.claude/agents` gets a tile, in your home folder or in your
 They listen, read, plan and answer. Whatever would need your yes, such as changing a file, posting, sending or deleting, is refused, because nobody sits there to click it. Only what you have already allowed in your own Claude settings goes through. If they may write files inside your office folder:
 
 ```bash
-node server.mjs --open-voice --may-write
+node server.mjs --may-write
 ```
 
 The office folder is `my-office` in your home folder. Another one: `node server.mjs /path/to/folder`. For big jobs, such as rendering a film, use Claude Code itself; the agents are the same.
 
 ## Is my voice private?
 
-| | Your voice | The text | Their voices |
+| Voice | Your voice | The text | Their voices |
 |---|---|---|---|
-| `--open-voice` | stays on your computer | goes to Claude, through your own Claude Code | made on your computer |
-| without it | turned into text by Google (Chrome) or Microsoft (Edge) | the same | made by your computer or browser |
+| Open source | stays on your computer | goes to Claude or Google, through your own Claude Code or Antigravity | made on your computer |
+| Browser | turned into text by Google (Chrome) or Microsoft (Edge) | the same | made by your computer or browser |
+| Gemini, ElevenLabs | turned into text by that company | the same | made by that company, from the text of the answers |
 
 The page can only be opened on this computer, and only with the key in its address, which is new at every start.
 
 ## What does it cost?
 
-AI Office: nothing. The voice: nothing, no key. Claude: every answer counts towards the plan you already have. Four agents use more of it than one.
+AI Office: nothing. The voice: nothing, unless you choose Gemini or ElevenLabs with your own key. Claude or Antigravity: every answer counts towards the plan you already have. Four agents use more of it than one.
 
 ## How is it different from other voice tools for Claude?
 
@@ -127,9 +142,11 @@ All four are good at what they do. Take `/voice` when you only want to dictate, 
 - **"The open voice needs uv"**: run the line for your computer above, open a new terminal window, start again.
 - **It takes long to hear me**: on Windows and on older Macs the hearing runs on the processor. A smaller ear is quicker: `AI_OFFICE_WHISPER=small node server.mjs --open-voice` (PowerShell: `$env:AI_OFFICE_WHISPER="small"; node server.mjs --open-voice`).
 - **It does not hear me at all**: allow the microphone at the left of the address bar.
-- **"The office is open already"**: close the other terminal window, or take another door: `AI_OFFICE_PORT=4400 node server.mjs`
+- **"Another program uses port 4321"**: take another door: `AI_OFFICE_PORT=4400 node server.mjs`
+- **Both Claude Code and Antigravity are here, and you want the other one**: `node server.mjs --antigravity` or `node server.mjs --claude`
+- **You use Free Claude Code**: `node setup.mjs --with=fcc-claude`, once
 
-Tested on a Mac with an Apple chip. You run it on Windows or Linux? Tell me how it went in [Issues](https://github.com/codesiddhant/ai-office/issues).
+Tested on a Mac with an Apple chip and Claude Code. Antigravity, Gemini and ElevenLabs follow their official documentation of December 2026 and were tested against stand-ins (`node test/voices.mjs`). You run it on Windows or Linux, or with one of these? Tell me how it went in [Issues](https://github.com/codesiddhant/ai-office/issues).
 
 ## How do I make them do real work?
 

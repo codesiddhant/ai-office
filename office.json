@@ -14,7 +14,8 @@
       ],
       "hindi": "hm_omega",
       "english": "am_onyx",
-      "tone": -1.5
+      "tone": -1.5,
+      "gemini": "Algenib"
     },
     "publisher": {
       "title": "Charlie",
@@ -28,7 +29,8 @@
       ],
       "hindi": "hm_psi",
       "english": "am_puck",
-      "tone": 1.0
+      "tone": 1.0,
+      "gemini": "Puck"
     },
     "dm-desk": {
       "title": "Rocky",
@@ -43,7 +45,9 @@
       ],
       "hindi": "hf_beta",
       "english": "af_bella",
-      "tone": 0
+      "tone": 0,
+      "gemini": "Leda",
+      "woman": true
     },
     "client-desk": {
       "title": "Max",
@@ -61,7 +65,8 @@
       ],
       "hindi": "hm_psi",
       "english": "bm_george",
-      "tone": -1.0
+      "tone": -1.0,
+      "gemini": "Orus"
     }
   }
 }

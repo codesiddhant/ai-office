@@ -31,15 +31,16 @@ const rank = (v) => (/IN$/i.test(v.lang) ? 0 : 4) + (/natural|premium|enhanced|g
 function voiceFor(a, text) { const hi = /[\u0900-\u097F]/.test(text), L = voices.filter((v) => (hi ? /^hi/i : /^en[-_](IN|GB|US|AU|IE)/i).test(v.lang) && !JOKE.test(v.name)).sort((x, y) => rank(x) - rank(y)), i = [...T.keys()].indexOf(a.name); return L.length ? L[i % L.length] : null; }
 const speak = (a, text, r) => new Promise((ok) => { const t = plain(text); if (!t || r !== round || !('speechSynthesis' in window)) return ok(); const u = new SpeechSynthesisUtterance(t), v = voiceFor(a, t); if (v) { u.voice = v; u.lang = v.lang; } u.pitch = a.pitch || 1; u.rate = a.rate || 1; u.onstart = () => { state(a, 'speaking'); caption(`${a.title} · ${a.job || a.name}`, t); }; u.onend = u.onerror = () => ok(); speechSynthesis.speak(u); });
 
-// ---------- the open voice (node server.mjs --open-voice): Kokoro speaks Hindi and English, Whisper hears, nothing leaves the computer
-let OPEN = false, AC = null, playing = null;
-const clip = (a, t) => { const hi = /[\u0900-\u097F]/.test(t); return api('speak', { text: t, voice: (hi ? a.hindi : a.english) || (hi ? 'hm_omega' : 'am_michael'), speed: a.rate || 1 }).then((q) => (q.ok ? q.arrayBuffer() : null)).then((b) => b && AC.decodeAudioData(b)).catch(() => null); };
-const play = (a, t, sound, r) => new Promise((ok) => { if (r !== round) return ok(); const s = playing = AC.createBufferSource(); s.buffer = sound; s.detune.value = 100 * (a.tone || 0); s.connect(AC.destination); s.onended = () => { playing = null; ok(); }; state(a, 'speaking'); caption(`${a.title} · ${a.job || a.name}`, t); s.start(); });
+// ---------- the better voices (button Voice): the open one on this computer (Kokoro speaks, Whisper hears), or Gemini or ElevenLabs with your own key
+let OPEN = false, CLOUD = '', AC = null, playing = null, told = false;
+const TITLE = { browser: 'The voice of your browser', open: 'The open voice', gemini: 'Gemini', elevenlabs: 'ElevenLabs' };
+const clip = (a, t) => { const hi = /[\u0900-\u097F]/.test(t); return api('speak', { text: t, agent: a.name, voice: (hi ? a.hindi : a.english) || (hi ? 'hm_omega' : 'am_michael'), speed: a.rate || 1 }).then(async (q) => { if (q.ok) return q.arrayBuffer(); if (CLOUD && !told) { told = true; say('Voice', `${(await q.json()).error} Until it works again you hear the voice of your browser.`, 'bad'); } return null; }).then((b) => b && AC.decodeAudioData(b)).catch(() => null); };
+const play = (a, t, sound, r) => new Promise((ok) => { if (r !== round) return ok(); const s = playing = AC.createBufferSource(); s.buffer = sound; s.detune.value = CLOUD ? 0 : 100 * (a.tone || 0); s.connect(AC.destination); s.onended = () => { playing = null; ok(); }; state(a, 'speaking'); caption(`${a.title} · ${a.job || a.name}`, t); s.start(); });
 async function openVoice() {
-  const v = await (await api('voice')).json(); if (!v.open) return;
+  const v = await (await api('voice')).json(); room.voice = v; $('#voice').textContent = `Voice: ${{ browser: 'browser', open: 'open source', gemini: 'Gemini', elevenlabs: 'ElevenLabs' }[v.mode]}`; if (!v.open) return; CLOUD = v.mode === 'open' ? '' : v.mode;
   AC = new AudioContext(); addEventListener('pointerdown', () => AC.resume(), { once: true }); addEventListener('keydown', () => AC.resume(), { once: true });
-  for (;;) { const s = await (await api('voice')).json(); if (s.speak && s.hear) break; caption('Open voice', `One moment: ${s.note} …`); await new Promise((k) => setTimeout(k, 1200)); }
-  OPEN = true; $('#mic').disabled = false; $('#mic').title = ''; for (const [v2, n] of [['auto', 'Any language'], ['ta', 'தமிழ்'], ['te', 'తెలుగు'], ['mr', 'मराठी'], ['bn', 'বাংলা'], ['gu', 'ગુજરાતી'], ['kn', 'ಕನ್ನಡ'], ['ml', 'മലയാളം'], ['pa', 'ਪੰਜਾਬੀ'], ['ur', 'اردو']]) $('#lang').append(new Option(n, v2)); caption('AI Office', `The open voice is ready. Say hello to ${now.title}.`);
+  for (;;) { const s = await (await api('voice')).json(); if (s.speak && s.hear) break; caption(TITLE[v.mode], `One moment: ${s.note} …`); await new Promise((k) => setTimeout(k, 1200)); }
+  OPEN = true; $('#mic').disabled = false; $('#mic').title = ''; for (const [v2, n] of [['auto', 'Any language'], ['ta', 'தமிழ்'], ['te', 'తెలుగు'], ['mr', 'मराठी'], ['bn', 'বাংলা'], ['gu', 'ગુજરાતી'], ['kn', 'ಕನ್ನಡ'], ['ml', 'മലയാളം'], ['pa', 'ਪੰਜਾਬੀ'], ['ur', 'اردو']]) $('#lang').append(new Option(n, v2)); caption('AI Office', `${TITLE[v.mode]} is ready. Say hello to ${now.title}.`);
 }
 let ear = null;
 async function hearOpen() {
@@ -61,7 +62,7 @@ async function hearOpen() {
 // ---------- one question, one answer: it is spoken while Claude is still writing
 async function ask(a, text, wait = Promise.resolve()) {
   const r = round; busy++; state(a, 'thinking'); let out = null, all = '', rest = '', tail = wait, first = true;
-  const line = (s) => { const t = plain(s); if (!t) return; if (OPEN && /^[\u0900-\u097F\s\p{Script=Latin}\p{P}\p{S}\p{N}]+$/u.test(t)) { const c = clip(a, t); tail = tail.then(async () => { const s2 = await c; await (s2 ? play(a, t, s2, r) : speak(a, s, r)); }); } else tail = tail.then(() => speak(a, s, r)); };
+  const line = (s) => { const t = plain(s); if (!t) return; if (OPEN && (CLOUD || /^[\u0900-\u097F\s\p{Script=Latin}\p{P}\p{S}\p{N}]+$/u.test(t))) { const c = clip(a, t); tail = tail.then(async () => { const s2 = await c; await (s2 ? play(a, t, s2, r) : speak(a, s, r)); }); } else tail = tail.then(() => speak(a, s, r)); };
   try {
     const q = await api('say', { agent: a.name, text }); if (!q.ok) throw new Error((await q.json()).error);
     const rd = q.body.pipeThrough(new TextDecoderStream()).getReader(); let buf = '';
@@ -103,11 +104,19 @@ function listen() {
   try { rec.start(); } catch { /* it runs already */ }
 }
 $('#mic').onclick = () => (!hearing ? listen() : OPEN ? ear?.(true) : rec.stop());
-if (!SR) { $('#mic').disabled = true; $('#mic').title = 'Speaking needs Chrome or Edge'; $('#free').checked = false; }
+if (!SR) { $('#mic').disabled = true; $('#mic').title = 'Speaking needs Chrome or Edge, or another choice under Voice'; $('#free').checked = false; }
+// ---------- the Voice window: four choices, a key is typed here and nowhere else
+const W = $('#voices'), pick = () => W.querySelector('input[name=v]:checked')?.value, keyed = () => { const v = pick(), c = v === 'gemini' || v === 'elevenlabs'; $('#keybox').hidden = !c; if (c) { const has = room.voice?.has?.[v]; $('#key').placeholder = has ? 'your key is saved, leave this empty to use it' : `paste your ${TITLE[v]} key`; $('#forget').hidden = !has; $('#keylink').href = v === 'gemini' ? 'https://aistudio.google.com/apikey' : 'https://elevenlabs.io/app/developers/api-keys'; $('#keylink').textContent = v === 'gemini' ? 'Get a Gemini key' : 'Get an ElevenLabs key'; } $('#verr').textContent = ''; };
+$('#voice').onclick = () => { hush(); const m = room.voice?.mode || 'browser'; for (const x of W.querySelectorAll('input[name=v]')) x.checked = x.value === m; $('#key').value = ''; keyed(); $('#vsave').disabled = Boolean(room.voice?.fixed); if (room.voice?.fixed) $('#verr').textContent = 'Started with --open-voice. Start the office without it to choose here.'; W.showModal(); };
+for (const x of W.querySelectorAll('input[name=v]')) x.onchange = keyed;
+$('#vclose').onclick = () => W.close();
+$('#forget').onclick = async () => { await api('forget', { voice: pick() }); location.reload(); };
+$('#vform').onsubmit = async (e) => { e.preventDefault(); const b = $('#vsave'); b.disabled = true; b.textContent = 'Trying it …'; $('#verr').textContent = ''; try { const q = await api('choose', { voice: pick(), key: $('#key').value }); if (q.ok) { $('#key').value = ''; location.reload(); return; } $('#verr').textContent = (await q.json()).error; } catch { $('#verr').textContent = 'The office does not answer. Is its window still open?'; } b.disabled = false; b.textContent = 'Use this voice'; };
 $('#stop').onclick = () => { if (hearing && OPEN) ear?.(false); else if (hearing) { rec.onend = null; rec.abort(); hearing = false; $('#mic').classList.remove('hear'); } hush(); caption('AI Office', 'Stopped.'); };
 $('#meeting').onclick = () => send('Team, what is done, what is next, and what needs my yes? Two short sentences each.');
 $('#typed').onsubmit = (e) => { e.preventDefault(); const t = $('#text').value; $('#text').value = ''; send(t); };
-addEventListener('keydown', (e) => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) $('#mic').click(); } if (e.code === 'Escape') $('#stop').click(); });
+addEventListener('keydown', (e) => { if (W.open || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) $('#mic').click(); } if (e.code === 'Escape') $('#stop').click(); });
 $('#lang').value = localStorage.getItem('lang') || (navigator.language.startsWith('hi') ? 'hi-IN' : 'en-IN'); if (!$('#lang').value) $('#lang').value = 'en-IN'; $('#lang').onchange = () => localStorage.setItem('lang', $('#lang').value);
 const t0 = Date.now(); setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000), p = (n) => String(n).padStart(2, '0'); $('#timer').textContent = `${p(Math.floor(s / 60))}:${p(s % 60)}`; $('#clock').textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }, 500);
+setInterval(() => api('here').catch(() => {}), 25000);
 window.__office = { send, T }; room().then(openVoice).catch(() => {});
